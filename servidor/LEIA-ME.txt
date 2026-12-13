@@ -1,0 +1,10 @@
+GUIMA CITY I — MODO ONLINE
+
+1. Instala o Node.js (versão LTS) em https://nodejs.org
+2. Windows: duplo clique em INICIAR.bat     Mac/Linux: ./iniciar.sh
+3. Abre http://localhost:3000, escreve o teu nome e carrega em Jogar.
+
+Amigos na mesma rede Wi-Fi: abrem o endereço "Na mesma rede" que aparece na janela do servidor.
+Se o Windows perguntar pela firewall, permite o acesso em redes privadas.
+Amigos fora de casa: o servidor tem de estar num alojamento com Node.js (envias esta pasta)
+ou usas um túnel. Não há palavra-passe: quem tiver o endereço consegue entrar.
