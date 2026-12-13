@@ -107,15 +107,15 @@ body.touch #speedo{bottom:120px}
 body.touch{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body.touch input{-webkit-user-select:auto;user-select:auto}
 body.touch #touch{display:block;position:fixed;inset:0;pointer-events:none;padding:0}
-#joy{position:absolute;left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(11,12,14,.4);border:2px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
-#joy i{position:absolute;left:37px;top:37px;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.7)}
-#pad{position:absolute;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:216px;height:158px}
-#touch button{position:absolute;width:66px;height:66px;padding:0;font-size:14px;pointer-events:auto}
-#pad .b5{right:0;bottom:0;width:80px;height:80px}#pad .b4{right:90px;bottom:0}#pad .b1{right:4px;bottom:90px}#pad .b2{right:76px;bottom:84px}#pad .b3{right:148px;bottom:66px}
-body.foot #touch .car{display:none}body.foot #pad .b1{bottom:8px;right:8px;width:80px;height:80px}body.foot #pad .b2{bottom:8px;right:100px}
-#extra{position:absolute;right:calc(12px + env(safe-area-inset-right,0px));top:42%}
-#touch #extra button{position:static;display:block;width:58px;height:40px;margin-bottom:8px;border-radius:8px;font-size:12px}
-body.foot #touch #extra .car{display:none}
+body.touch{--b:clamp(46px,14vmin,68px);--j:clamp(100px,32vmin,132px)}
+#joy{position:absolute;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:var(--j);height:var(--j);box-sizing:border-box;border-radius:50%;background:rgba(11,12,14,.4);border:2px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
+#joy i{position:absolute;left:30%;top:30%;width:40%;height:40%;border-radius:50%;background:rgba(255,255,255,.7)}
+/* grelha: cada botão tem a sua casa, nunca se sobrepõem */
+#pad{position:absolute;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,var(--b));grid-template-rows:repeat(3,var(--b));gap:8px}
+#touch #pad button{position:static;width:var(--b);height:var(--b);margin:0;padding:0;font-size:calc(var(--b) * .2);pointer-events:auto}
+#pad .b0{grid-area:1/3}#pad .b3{grid-area:2/1}#pad .b2{grid-area:2/2}#pad .b1{grid-area:2/3}#pad .b6{grid-area:3/1}#pad .b4{grid-area:3/2}#pad .b5{grid-area:3/3}
+body.foot #touch #pad .car{display:none}
+body.foot #pad .b0{grid-area:2/3}body.foot #pad .b3{grid-area:3/1}body.foot #pad .b2{grid-area:3/2}body.foot #pad .b1{grid-area:3/3}
 body.touch #keys,body.touch #prompt,body.touch #fs{display:none}
 body.touch #mission{left:8px;top:8px;width:min(220px,46vw);padding:7px 9px;font-size:12px}
 body.touch #mTitle{font-size:16px}
@@ -124,7 +124,9 @@ body.touch #topR{right:8px;top:8px;gap:4px}
 body.touch #money{font-size:24px}body.touch #clock{font-size:18px}
 body.touch #speedo{left:50%;right:auto;transform:translateX(-50%);bottom:8px;min-width:0;align-items:center;zoom:.6}
 body.touch #intro .ctl{display:none}
-@media (orientation:portrait){body.touch #rodar{display:block;position:fixed;left:50%;top:34%;transform:translateX(-50%);z-index:4;white-space:nowrap;pointer-events:none;background:rgba(0,0,0,.6);color:#fff;padding:8px 12px;border-radius:6px;font-size:13px}body.touch #speedo{bottom:190px}}
+@media (orientation:portrait){body.touch #rodar{display:block;position:fixed;left:50%;top:34%;transform:translateX(-50%);z-index:4;white-space:nowrap;pointer-events:none;background:rgba(0,0,0,.6);color:#fff;padding:8px 12px;border-radius:6px;font-size:13px}body.touch #speedo{bottom:calc(var(--b) * 3 * 1.67 + 80px)}}
+body.touch #toast{top:46px;max-width:44vw;pointer-events:none}
+@media (max-height:360px){body.touch #mini{width:76px;height:76px}}
 @media (max-height:520px){#pm{grid-template-columns:30% 1fr;grid-template-rows:100%;padding:8px;gap:8px}.pmLogo h2{font-size:30px}.pmLogo p{display:none}#pmNav{flex-direction:column;margin-top:6px}#pmNav button{font-size:14px;padding:7px}#pmRank{padding:8px;font-size:14px}.pmS{font-size:14px;min-height:40px}#intro h1{font-size:54px}}
 </style>
 
@@ -165,10 +167,10 @@ body.touch #intro .ctl{display:none}
 <div id="touch">
   <div id="joy"><i></i></div>
   <div id="pad">
-    <button data-k="boost" class="b1"></button><button data-k="hand" class="b2"></button><button data-k="use" class="b3"></button>
-    <button data-k="brake" class="b4 car">TRAVAR</button><button data-k="gas" class="b5 car">ACEL.</button>
+    <button data-k="cam" class="b0">CÂMARA</button>
+    <button data-k="use" class="b3"></button><button data-k="hand" class="b2"></button><button data-k="boost" class="b1"></button>
+    <button data-k="horn" class="b6 car">BUZINA</button><button data-k="brake" class="b4 car">TRAVAR</button><button data-k="gas" class="b5 car">ACEL.</button>
   </div>
-  <div id="extra"><button data-k="horn" class="car">BUZINA</button><button data-k="cam">CÂMARA</button></div>
 </div>
 <div id="rodar">Roda o telemóvel para jogar melhor</div>
 
